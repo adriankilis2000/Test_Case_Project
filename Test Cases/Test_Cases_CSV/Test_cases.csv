@@ -1,0 +1,172 @@
+﻿Test ID,Req ID,Title,Priority,Preconditions,Test data,Steps,Expected result,Status
+TC-001,LOG-01,Displaying the elements of the login page,2,"User not logged in, browser open",none,"1. Open https://www.saucedemo.com/ in a browser.
+2. Check which elements are visible on the page.","The Username field, the Password field (characters masked) and the Login button are visible.",Not executed
+TC-002,LOG-02,Login with correct data,1,"User not logged in, browser open","Username: standard_user
+Password: secret_sauce","1. Open https://www.saucedemo.com/ in a browser.
+2. Enter standard_user in the Username field.
+3. Enter secret_sauce in the Password field.
+4. Click the Login button.
+5. Check which page is displayed.","The user is redirected to the page with the product list (Products header, products visible).",Not executed
+TC-003,LOG-03,Login with an empty Username field,2,"User not logged in, browser open","Username: (empty)
+Password: secret_sauce","1. Open https://www.saucedemo.com/ in a browser.
+2. Leave the Username field empty.
+3. Enter secret_sauce in the Password field.
+4. Click the Login button.
+5. Check what is displayed on the page.",The user is not logged in and stays on the login page. A message about the required username is displayed (e.g. Epic sadface: Username is required).,Not executed
+TC-004,LOG-04,Login with an empty Password field,2,"User not logged in, browser open","Username: standard_user
+Password: (empty)","1. Open https://www.saucedemo.com/ in a browser.
+2. Enter standard_user in the Username field.
+3. Leave the Password field empty.
+4. Click the Login button.
+5. Check what is displayed on the page.",The user is not logged in and stays on the login page. A message about the required password is displayed (e.g. Epic sadface: Password is required).,Not executed
+TC-005,"LOG-03, LOG-04",Login with both fields empty,3,"User not logged in, browser open","Username: (empty)
+Password: (empty)","1. Open https://www.saucedemo.com/ in a browser.
+2. Leave the Username field empty.
+3. Leave the Password field empty.
+4. Click the Login button.
+5. Check what is displayed on the page.",The user is not logged in and stays on the login page. A message about the missing username is displayed (the first empty field).,Not executed
+TC-006,LOG-05,Login with an incorrect username,2,"User not logged in, browser open","Username: wrong_user
+Password: secret_sauce","1. Open https://www.saucedemo.com/ in a browser.
+2. Enter wrong_user in the Username field.
+3. Enter secret_sauce in the Password field.
+4. Click the Login button.
+5. Check what is displayed on the page.",The user is not logged in. A message about incorrect data is displayed (e.g. Epic sadface: Username and password do not match any user in this service).,Not executed
+TC-007,LOG-05,Login with an incorrect password,2,"User not logged in, browser open","Username: standard_user
+Password: wrong_password","1. Open https://www.saucedemo.com/ in a browser.
+2. Enter standard_user in the Username field.
+3. Enter wrong_password in the Password field.
+4. Click the Login button.
+5. Check what is displayed on the page.",The user is not logged in. A message about incorrect data is displayed (e.g. Epic sadface: Username and password do not match any user in this service).,Not executed
+TC-008,LOG-06,Attempt to log in to a locked account (locked_out_user),2,"User not logged in, browser open","Username: locked_out_user
+Password: secret_sauce","1. Open https://www.saucedemo.com/ in a browser.
+2. Enter locked_out_user in the Username field.
+3. Enter secret_sauce in the Password field.
+4. Click the Login button.
+5. Check what is displayed on the page.","The user is not logged in. A message about the locked account is displayed (e.g. Epic sadface: Sorry, this user has been locked out.).",Not executed
+TC-009,LOG-07,Case sensitivity in the username,3,"User not logged in, browser open","Username: Standard_User
+Password: secret_sauce","1. Open https://www.saucedemo.com/ in a browser.
+2. Enter Standard_User (with capital letters) in the Username field.
+3. Enter secret_sauce in the Password field.
+4. Click the Login button.
+5. Check what is displayed on the page.",The user is not logged in. The system treats the username as incorrect and displays a message about incorrect data.,Not executed
+TC-010,LOG-07,Case sensitivity in the password,3,"User not logged in, browser open","Username: standard_user
+Password: Secret_Sauce","1. Open https://www.saucedemo.com/ in a browser.
+2. Enter standard_user in the Username field.
+3. Enter Secret_Sauce (with capital letters) in the Password field.
+4. Click the Login button.
+5. Check what is displayed on the page.",The user is not logged in. The system treats the password as incorrect and displays a message about incorrect data.,Not executed
+TC-011,LOG-08,Attempt to access the product list without logging in,2,"Browser open, user not logged in (no session)",URL: https://www.saucedemo.com/inventory.html,"1. Open a browser.
+2. Enter the direct address https://www.saucedemo.com/inventory.html in the address bar and press Enter.
+3. Check which page is displayed.",Access is blocked. The user is redirected to the login page and sees a message about no access.,Not executed
+TC-012,LOG-09,Logging out of the application,2,"Logged in as standard_user, product list visible",none,"1. Log in as standard_user.
+2. Open the side menu (menu icon in the top left corner).
+3. Click the Logout option.
+4. Check which page is displayed.",The user is logged out and redirected to the login page (the Username and Password fields and the Login button are visible).,Not executed
+TC-013,LOG-05,Login with an incorrect username and an incorrect password,3,"User not logged in, browser open","Username: wrong_user
+Password: wrong_password","1. Open https://www.saucedemo.com/ in a browser.
+2. Enter wrong_user in the Username field.
+3. Enter wrong_password in the Password field.
+4. Click the Login button.
+5. Check what is displayed on the page.",The user is not logged in. A message about incorrect data is displayed.,Not executed
+TC-014,INV-01,Displaying the elements of a product card on the list,2,"Logged in as standard_user, product list visible",none,"1. Log in as standard_user.
+2. Look at any product card on the product list.
+3. Check the presence of the name, description, price and the Add to cart button.","Each product on the list has a name, a description, a price (in the $X.YY format) and an Add to cart button.",Not executed
+TC-015,INV-02,Sorting products: name from A to Z,3,"Logged in as standard_user, product list visible",Sort option: Name (A to Z),"1. Log in as standard_user.
+2. Select the Name (A to Z) option from the sort drop-down list in the top right corner.
+3. Check the order of the products on the list.",Products are sorted alphabetically by name from A to Z.,Not executed
+TC-016,INV-02,Sorting products: name from Z to A,3,"Logged in as standard_user, product list visible",Sort option: Name (Z to A),"1. Log in as standard_user.
+2. Select the Name (Z to A) option from the sort drop-down list.
+3. Check the order of the products on the list.",Products are sorted alphabetically by name from Z to A.,Not executed
+TC-017,INV-02,Sorting products: price ascending,3,"Logged in as standard_user, product list visible",Sort option: Price (low to high),"1. Log in as standard_user.
+2. Select the Price (low to high) option from the sort drop-down list.
+3. Check the order of the products on the list.",Products are sorted by price from the lowest to the highest.,Not executed
+TC-018,INV-02,Sorting products: price descending,3,"Logged in as standard_user, product list visible",Sort option: Price (high to low),"1. Log in as standard_user.
+2. Select the Price (high to low) option from the sort drop-down list.
+3. Check the order of the products on the list.",Products are sorted by price from the highest to the lowest.,Not executed
+TC-019,INV-03,Opening the product details page,3,"Logged in as standard_user, product list visible",Product: Sauce Labs Backpack,"1. Log in as standard_user.
+2. Click the name of the Sauce Labs Backpack product on the list.
+3. Check which page is displayed.","The details page of the selected product opens, with its name, description, price, photo, and the Add to cart and Back to products buttons.",Not executed
+TC-020,INV-04,Adding one product to the cart from the product list,2,"Logged in as standard_user, product list visible, cart empty",Product: Sauce Labs Backpack,"1. Log in as standard_user.
+2. Click Add to cart next to the Sauce Labs Backpack product.
+3. Check the appearance of the button and the counter next to the cart icon.",The Add to cart button changes to Remove. The counter next to the cart icon shows 1.,Not executed
+TC-021,INV-04,Adding two products to the cart from the product list,3,"Logged in as standard_user, product list visible, cart empty","Products: Sauce Labs Backpack, Sauce Labs Bike Light","1. Log in as standard_user.
+2. Click Add to cart next to the Sauce Labs Backpack product.
+3. Click Add to cart next to the Sauce Labs Bike Light product.
+4. Check the counter next to the cart icon.",The button next to both products changes to Remove. The counter next to the cart icon shows 2.,Not executed
+TC-022,CRT-01,Cart contents after adding products,2,"Logged in as standard_user, 2 products added to the cart","Products: Sauce Labs Backpack, Sauce Labs Bike Light","1. Log in as standard_user and add two products to the cart.
+2. Click the cart icon in the top right corner.
+3. Check the elements visible in the cart.","Both added products are displayed in the cart with the correct name, description, price and quantity (QTY = 1 for each).",Not executed
+TC-023,CRT-02,Removing a product from the cart,2,"Logged in as standard_user, 1 product in the cart",Product: Sauce Labs Backpack,"1. Log in and go to the cart with one added product.
+2. Click the Remove button next to the product.
+3. Check the cart contents and the counter.","The product is removed from the cart. The cart is empty, and the counter next to the cart icon disappears.",Not executed
+TC-024,CRT-03,Returning to shopping from the cart preserves its contents,3,"Logged in as standard_user, 1 product in the cart",Product: Sauce Labs Backpack,"1. Go to the cart with an added product.
+2. Click the Continue Shopping button.
+3. Check whether the user returned to the product list and what the state of the cart is.","The user returns to the product list. The counter next to the cart icon still shows 1, and the button next to the product is Remove.",Not executed
+TC-025,CRT-04,Attempt to place an order with an empty cart,2,"Logged in as standard_user, cart empty",none,"1. Log in as standard_user.
+2. Click the cart icon without adding any products.
+3. Check the availability of the Checkout button or try to click it.","Proceeding to placing an order is prevented, or the system displays a message about an empty cart.",Not executed
+TC-026,CHK-01,Order with an empty First Name field,2,"Logged in as standard_user, product in the cart, Checkout: Your Information step visible","First Name: (empty)
+Last Name: Kowalski
+Postal Code: 00-001","1. Go to the cart with a product and click Checkout.
+2. Leave the First Name field empty.
+3. Enter Kowalski in Last Name and 00-001 in Postal Code.
+4. Click Continue.
+5. Check the error message.",The user does not proceed to the summary. A message about the required first name is displayed (e.g. Error: First Name is required).,Not executed
+TC-027,CHK-01,Order with an empty Last Name field,2,"Logged in as standard_user, product in the cart, Checkout: Your Information step visible","First Name: Jan
+Last Name: (empty)
+Postal Code: 00-001","1. Go to the cart with a product and click Checkout.
+2. Enter Jan in First Name.
+3. Leave the Last Name field empty.
+4. Enter 00-001 in Postal Code.
+5. Click Continue.
+6. Check the error message.",The user does not proceed to the summary. A message about the required last name is displayed (e.g. Error: Last Name is required).,Not executed
+TC-028,CHK-01,Order with an empty Postal Code field,2,"Logged in as standard_user, product in the cart, Checkout: Your Information step visible","First Name: Jan
+Last Name: Kowalski
+Postal Code: (empty)","1. Go to the cart with a product and click Checkout.
+2. Enter Jan in First Name.
+3. Enter Kowalski in Last Name.
+4. Leave the Postal Code field empty.
+5. Click Continue.
+6. Check the error message.",The user does not proceed to the summary. A message about the required postal code is displayed (e.g. Error: Postal Code is required).,Not executed
+TC-029,CHK-01,Order with all form fields empty,3,"Logged in as standard_user, product in the cart, Checkout: Your Information step visible","First Name: (empty)
+Last Name: (empty)
+Postal Code: (empty)","1. Go to the cart with a product and click Checkout.
+2. Leave all fields empty.
+3. Click Continue.
+4. Check the error message.",The user does not proceed to the summary. A message about the first required field is displayed (First Name is required).,Not executed
+TC-030,CHK-02,Order summary after the data is filled in correctly,1,"Logged in as standard_user, product in the cart","Product: Sauce Labs Backpack
+First Name: Jan
+Last Name: Kowalski
+Postal Code: 00-001","1. Add Sauce Labs Backpack to the cart and go to Checkout.
+2. Enter correct data (Jan, Kowalski, 00-001) and click Continue.
+3. Check the elements visible in the Checkout: Overview step.","The user sees the order summary: the list of products, the payment method, the delivery option, Item total, Tax and Total.",Not executed
+TC-031,CHK-03,Order total calculation for one product,1,"Logged in as standard_user, product in the cart","Product: Sauce Labs Backpack ($29.99)
+First Name: Jan
+Last Name: Kowalski
+Postal Code: 00-001","1. Add Sauce Labs Backpack to the cart.
+2. Go to Checkout, enter the data and click Continue.
+3. Read the Item total, Tax and Total values.
+4. Compare Item total with the product price and Total with the sum of Item total + Tax.","Item total equals the product price ($29.99), and Total equals the sum of Item total and Tax.",Not executed
+TC-032,CHK-03,Order total calculation for two products,2,"Logged in as standard_user, 2 products in the cart","Products: Sauce Labs Backpack ($29.99), Sauce Labs Bike Light ($9.99)
+First Name: Jan
+Last Name: Kowalski
+Postal Code: 00-001","1. Add two products to the cart.
+2. Go to Checkout, enter the data and click Continue.
+3. Read the Item total, Tax and Total values.
+4. Check that the sum is correct.","Item total equals the sum of the prices of both products ($39.98), and Total is the sum of Item total and Tax.",Not executed
+TC-033,CHK-04,Order placement confirmation,1,"Logged in as standard_user, product in the cart","Product: Sauce Labs Backpack
+First Name: Jan
+Last Name: Kowalski
+Postal Code: 00-001","1. Go through the whole order path to the Checkout: Overview step.
+2. Click the Finish button.
+3. Check the displayed message and the state of the cart.",The confirmation screen is displayed (e.g. Thank you for your order!). The cart is emptied (no counter next to the cart icon).,Not executed
+TC-034,CRT-05,Change of the number of products in the cart from 1 to 0 (BVA),2,"Logged in as standard_user, 1 product in the cart",Product: Sauce Labs Backpack,"1. Log in as standard_user.
+2. Add the product to the cart (counter = 1).
+3. Click Remove next to the product.
+4. Check the state of the counter.",The number of products decreases from 1 to 0. The counter next to the cart icon disappears completely.,Not executed
+TC-035,CRT-05,Adding the maximum number of products (6) to the cart (BVA),2,"Logged in as standard_user, product list visible",All 6 products in the shop,"1. Log in as standard_user.
+2. Click Add to cart next to all 6 products on the list.
+3. Check the state of the cart counter.",All 6 products have been added. The counter next to the cart icon shows 6 (the maximum value).,Not executed
+TC-036,CRT-05,"Adding 5 products to the cart (value just below the maximum, BVA)",3,"Logged in as standard_user, product list visible",Any 5 products in the shop,"1. Log in as standard_user.
+2. Click Add to cart next to 5 products on the list.
+3. Check the state of the cart counter.",5 products have been added to the cart. The counter shows 5.,Not executed

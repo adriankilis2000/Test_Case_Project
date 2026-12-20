@@ -1,0 +1,8 @@
+﻿"Plan testów: Sauce Demo (Swag Labs), zakres: wszystkie moduły (LOG, INV, CRT, CHK)",
+,
+Strona testowa,https://www.saucedemo.com/ (sklep demo stworzony do ćwiczeń z testowania).
+Dane testowe,"Konta demo: standard_user, locked_out_user. Hasło: secret_sauce (dane publiczne dla tej strony)."
+Priorytet,"1 = krytyczny dla głównych funkcji, 2 = ważny, 3 = niski."
+Status,"Nie wykonano, PASS (wynik zgodny z oczekiwanym), FAIL (wynik różni się od oczekiwanego), Zablokowany (nie można wykonać)."
+Wymagania,"Wymagania są założeniami własnymi autora, nie stanowią oficjalnej specyfikacji."
+Zakres,"Wszystkie 22 wymagania są pokryte: LOG, INV, CRT, CHK (36 przypadków testowych)."

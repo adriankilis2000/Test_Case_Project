@@ -1,0 +1,27 @@
+﻿REQ ID,Wymaganie,Źródło,Liczba przypadków,Pokrycie
+Moduł 1: Logowanie (LOG),,,,
+LOG-01,"Strona logowania zawiera pola Nazwa użytkownika, Hasło oraz przycisk Zaloguj się.",założenie własne,1,pokryte
+LOG-02,Po wprowadzeniu poprawnych danych użytkownik jest przekierowywany do listy produktów.,założenie własne,1,pokryte
+LOG-03,Pole Nazwa użytkownika jest wymagane. W przypadku pustego pola pojawia się komunikat o braku nazwy użytkownika i logowanie nie następuje.,założenie własne,2,pokryte
+LOG-04,Pole Hasło jest wymagane. W przypadku pustego pola pojawia się komunikat o braku hasła i logowanie nie następuje.,założenie własne,2,pokryte
+LOG-05,Dla niepoprawnej kombinacji nazwy użytkownika i hasła pojawia się komunikat o braku dopasowania danych. Użytkownik pozostaje na stronie logowania.,założenie własne,3,pokryte
+LOG-06,Użytkownik locked_out_user nie może się zalogować i widzi komunikat o zablokowanym koncie.,założenie własne,1,pokryte
+LOG-07,Nazwa użytkownika i hasło rozróżniają wielkość liter.,założenie własne,2,pokryte
+LOG-08,Niezalogowany użytkownik nie ma dostępu do listy produktów przez bezpośredni adres (jest przekierowywany na stronę logowania).,założenie własne,1,pokryte
+LOG-09,"Po wylogowaniu (menu, Logout) użytkownik wraca na stronę logowania.",założenie własne,1,pokryte
+Moduł 2: Lista produktów (INV),,,,
+INV-01,"Każdy produkt ma nazwę, opis, cenę i przycisk Dodaj do koszyka (Add to cart).",założenie własne,1,pokryte
+INV-02,"Produkty można sortować według: nazwy A-Z, nazwy Z-A, ceny rosnąco, ceny malejąco.",założenie własne,4,pokryte
+INV-03,Kliknięcie w nazwę produktu otwiera stronę jego szczegółów.,założenie własne,1,pokryte
+INV-04,"Po dodaniu produktu do koszyka przycisk zmienia się na Usuń (Remove), a licznik przy ikonie koszyka zwiększa się o 1.",założenie własne,2,pokryte
+Moduł 3: Koszyk (CRT),,,,
+CRT-01,"Koszyk wyświetla dodane produkty z nazwą, ceną i ilością.",założenie własne,1,pokryte
+CRT-02,Usunięcie produktu z koszyka usuwa pozycję i zmniejsza licznik.,założenie własne,1,pokryte
+CRT-03,"Przycisk Kontynuuj zakupy (Continue Shopping) wraca do listy produktów, a zawartość koszyka zostaje zachowana.",założenie własne,1,pokryte
+CRT-04,Nie jest możliwe przejście do składania zamówienia z pustym koszykiem.,założenie własne,1,pokryte
+CRT-05,Koszyk obsługuje dodawanie maksymalnie 6 produktów (całkowita liczba dostępnych produktów w sklepie).,założenie własne,3,pokryte
+Moduł 4: Składanie zamówienia (CHK),,,,
+CHK-01,"W pierwszym kroku wymagane są pola Imię (First Name), Nazwisko (Last Name) i Kod pocztowy (Postal Code). Brak pola powoduje komunikat o błędzie.",założenie własne,4,pokryte
+CHK-02,"Po poprawnym wypełnieniu formularza użytkownik widzi podsumowanie: produkty, cenę, podatek i sumę całkowitą.",założenie własne,1,pokryte
+CHK-03,Ostateczna suma jest sumą cen produktów plus podatek.,założenie własne,2,pokryte
+CHK-04,"Po kliknięciu Finish użytkownik widzi potwierdzenie zamówienia, a koszyk jest pusty.",założenie własne,1,pokryte

@@ -1,0 +1,27 @@
+﻿REQ ID,Requirement,Source,Number of test cases,Coverage
+Module 1: Login (LOG),,,,
+LOG-01,"The login page contains the Username field, the Password field and the Login button.",own assumption,1,covered
+LOG-02,"After entering correct data, the user is redirected to the product list.",own assumption,1,covered
+LOG-03,"The Username field is required. If the field is empty, a message about the missing username appears and the login does not take place.",own assumption,2,covered
+LOG-04,"The Password field is required. If the field is empty, a message about the missing password appears and the login does not take place.",own assumption,2,covered
+LOG-05,"For an incorrect combination of username and password, a message about the data not matching appears. The user stays on the login page.",own assumption,3,covered
+LOG-06,The locked_out_user cannot log in and sees a message about the locked account.,own assumption,1,covered
+LOG-07,The username and password are case-sensitive.,own assumption,2,covered
+LOG-08,A user who is not logged in has no access to the product list via a direct address (is redirected to the login page).,own assumption,1,covered
+LOG-09,"After logging out (menu, Logout), the user returns to the login page.",own assumption,1,covered
+Module 2: Product list (INV),,,,
+INV-01,"Each product has a name, a description, a price and an Add to cart button.",own assumption,1,covered
+INV-02,"Products can be sorted by: name A-Z, name Z-A, price ascending, price descending.",own assumption,4,covered
+INV-03,Clicking a product name opens its details page.,own assumption,1,covered
+INV-04,"After a product is added to the cart, the button changes to Remove and the counter next to the cart icon increases by 1.",own assumption,2,covered
+Module 3: Cart (CRT),,,,
+CRT-01,"The cart shows the added products with name, price and quantity.",own assumption,1,covered
+CRT-02,Removing a product from the cart removes the item and decreases the counter.,own assumption,1,covered
+CRT-03,"The Continue Shopping button returns to the product list, and the cart contents are preserved.",own assumption,1,covered
+CRT-04,It is not possible to proceed to placing an order with an empty cart.,own assumption,1,covered
+CRT-05,The cart supports adding a maximum of 6 products (the total number of products available in the shop).,own assumption,3,covered
+Module 4: Placing an order (CHK),,,,
+CHK-01,"In the first step, the First Name, Last Name and Postal Code fields are required. A missing field results in an error message.",own assumption,4,covered
+CHK-02,"After the form is filled in correctly, the user sees a summary: products, price, tax and total.",own assumption,1,covered
+CHK-03,The final total is the sum of the product prices plus tax.,own assumption,2,covered
+CHK-04,"After clicking Finish, the user sees the order confirmation and the cart is empty.",own assumption,1,covered

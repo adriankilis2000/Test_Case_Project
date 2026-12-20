@@ -1,0 +1,8 @@
+﻿"Test plan: Sauce Demo (Swag Labs), scope: all modules (LOG, INV, CRT, CHK)",
+,
+Test site,https://www.saucedemo.com/ (a shop demo created for testing practice).
+Test data,"Demo accounts: standard_user, locked_out_user. Password: secret_sauce (public data for this site)."
+Priority,"1 = critical for core functions, 2 = important, 3 = low."
+Status,"Not executed, PASS (result matches the expected one), FAIL (result differs from the expected one), Blocked (cannot be executed)."
+Requirements,The requirements are the author's own assumptions and are not an official specification.
+Scope,"All 22 requirements are covered: LOG, INV, CRT, CHK (36 test cases)."

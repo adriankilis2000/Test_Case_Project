@@ -1,0 +1,172 @@
+﻿ID Testu,ID Wymagania,Tytuł,Priorytet,Warunki wstępne,Dane testowe,Kroki,Oczekiwany wynik,Status
+TC-001,LOG-01,Wyświetlanie elementów strony logowania,2,"Użytkownik niezalogowany, przeglądarka otwarta",brak,"1. Otwórz stronę https://www.saucedemo.com/ w przeglądarce.
+2. Sprawdź, jakie elementy są widoczne na stronie.","Pole Username, pole Password (znaki zamaskowane) oraz przycisk Login są widoczne.",Nie wykonano
+TC-002,LOG-02,Logowanie poprawnymi danymi,1,"Użytkownik niezalogowany, przeglądarka otwarta","Username: standard_user
+Password: secret_sauce","1. Otwórz stronę https://www.saucedemo.com/ w przeglądarce.
+2. Wpisz standard_user w polu Username.
+3. Wpisz secret_sauce w polu Password.
+4. Kliknij przycisk Login.
+5. Sprawdź, jaka strona się wyświetla.","Użytkownik zostaje przekierowany na stronę z listą produktów (nagłówek Products, widoczne produkty).",Nie wykonano
+TC-003,LOG-03,Logowanie z pustym polem Username,2,"Użytkownik niezalogowany, przeglądarka otwarta","Username: (puste)
+Password: secret_sauce","1. Otwórz stronę https://www.saucedemo.com/ w przeglądarce.
+2. Zostaw pole Username puste.
+3. Wpisz secret_sauce w polu Password.
+4. Kliknij przycisk Login.
+5. Sprawdź, co wyświetla się na stronie.",Użytkownik nie zostaje zalogowany i pozostaje na stronie logowania. Wyświetla się komunikat o wymaganym loginie (np. Epic sadface: Username is required).,Nie wykonano
+TC-004,LOG-04,Logowanie z pustym polem Password,2,"Użytkownik niezalogowany, przeglądarka otwarta","Username: standard_user
+Password: (puste)","1. Otwórz stronę https://www.saucedemo.com/ w przeglądarce.
+2. Wpisz standard_user w polu Username.
+3. Zostaw pole Password puste.
+4. Kliknij przycisk Login.
+5. Sprawdź, co wyświetla się na stronie.",Użytkownik nie zostaje zalogowany i pozostaje na stronie logowania. Wyświetla się komunikat o wymaganym haśle (np. Epic sadface: Password is required).,Nie wykonano
+TC-005,"LOG-03, LOG-04",Logowanie z oboma pustymi polami,3,"Użytkownik niezalogowany, przeglądarka otwarta","Username: (puste)
+Password: (puste)","1. Otwórz stronę https://www.saucedemo.com/ w przeglądarce.
+2. Zostaw pole Username puste.
+3. Zostaw pole Password puste.
+4. Kliknij przycisk Login.
+5. Sprawdź, co wyświetla się na stronie.",Użytkownik nie zostaje zalogowany i pozostaje na stronie logowania. Wyświetla się komunikat o braku nazwy użytkownika (pierwsze puste pole).,Nie wykonano
+TC-006,LOG-05,Logowanie z niepoprawną nazwą użytkownika,2,"Użytkownik niezalogowany, przeglądarka otwarta","Username: wrong_user
+Password: secret_sauce","1. Otwórz stronę https://www.saucedemo.com/ w przeglądarce.
+2. Wpisz wrong_user w polu Username.
+3. Wpisz secret_sauce w polu Password.
+4. Kliknij przycisk Login.
+5. Sprawdź, co wyświetla się na stronie.",Użytkownik nie zostaje zalogowany. Wyświetla się komunikat o błędnych danych (np. Epic sadface: Username and password do not match any user in this service).,Nie wykonano
+TC-007,LOG-05,Logowanie z niepoprawnym hasłem,2,"Użytkownik niezalogowany, przeglądarka otwarta","Username: standard_user
+Password: wrong_password","1. Otwórz stronę https://www.saucedemo.com/ w przeglądarce.
+2. Wpisz standard_user w polu Username.
+3. Wpisz wrong_password w polu Password.
+4. Kliknij przycisk Login.
+5. Sprawdź, co wyświetla się na stronie.",Użytkownik nie zostaje zalogowany. Wyświetla się komunikat o błędnych danych (np. Epic sadface: Username and password do not match any user in this service).,Nie wykonano
+TC-008,LOG-06,Próba logowania na zablokowane konto (locked_out_user),2,"Użytkownik niezalogowany, przeglądarka otwarta","Username: locked_out_user
+Password: secret_sauce","1. Otwórz stronę https://www.saucedemo.com/ w przeglądarce.
+2. Wpisz locked_out_user w polu Username.
+3. Wpisz secret_sauce w polu Password.
+4. Kliknij przycisk Login.
+5. Sprawdź, co wyświetla się na stronie.","Użytkownik nie zostaje zalogowany. Wyświetla się komunikat o zablokowanym koncie (np. Epic sadface: Sorry, this user has been locked out.).",Nie wykonano
+TC-009,LOG-07,Wrażliwość na wielkość liter w nazwie użytkownika,3,"Użytkownik niezalogowany, przeglądarka otwarta","Username: Standard_User
+Password: secret_sauce","1. Otwórz stronę https://www.saucedemo.com/ w przeglądarce.
+2. Wpisz Standard_User (z wielkimi literami) w polu Username.
+3. Wpisz secret_sauce w polu Password.
+4. Kliknij przycisk Login.
+5. Sprawdź, co wyświetla się na stronie.",Użytkownik nie zostaje zalogowany. System traktuje nazwę użytkownika jako niepoprawną i wyświetla komunikat o błędnych danych.,Nie wykonano
+TC-010,LOG-07,Wrażliwość na wielkość liter w haśle,3,"Użytkownik niezalogowany, przeglądarka otwarta","Username: standard_user
+Password: Secret_Sauce","1. Otwórz stronę https://www.saucedemo.com/ w przeglądarce.
+2. Wpisz standard_user w polu Username.
+3. Wpisz Secret_Sauce (z wielkimi literami) w polu Password.
+4. Kliknij przycisk Login.
+5. Sprawdź, co wyświetla się na stronie.",Użytkownik nie zostaje zalogowany. System traktuje hasło jako niepoprawne i wyświetla komunikat o błędnych danych.,Nie wykonano
+TC-011,LOG-08,Próba dostępu do listy produktów bez logowania,2,"Przeglądarka otwarta, użytkownik niezalogowany (brak sesji)",URL: https://www.saucedemo.com/inventory.html,"1. Otwórz przeglądarkę.
+2. Wpisz bezpośredni adres https://www.saucedemo.com/inventory.html w pasku adresu i naciśnij Enter.
+3. Sprawdź, jaka strona się wyświetli.",Dostęp zostaje zablokowany. Użytkownik zostaje przekierowany na stronę logowania i widzi komunikat o braku dostępu.,Nie wykonano
+TC-012,LOG-09,Wylogowanie z aplikacji,2,"Zalogowany jako standard_user, widoczna lista produktów",brak,"1. Zaloguj się jako standard_user.
+2. Otwórz menu boczne (ikona menu w lewym górnym rogu).
+3. Kliknij opcję Logout.
+4. Sprawdź, jaka strona się wyświetla.","Użytkownik zostaje wylogowany i przekierowany na stronę logowania (widoczne pola Username, Password i przycisk Login).",Nie wykonano
+TC-013,LOG-05,Logowanie z niepoprawnym użytkownikiem i niepoprawnym hasłem,3,"Użytkownik niezalogowany, przeglądarka otwarta","Username: wrong_user
+Password: wrong_password","1. Otwórz stronę https://www.saucedemo.com/ w przeglądarce.
+2. Wpisz wrong_user w polu Username.
+3. Wpisz wrong_password w polu Password.
+4. Kliknij przycisk Login.
+5. Sprawdź, co wyświetla się na stronie.",Użytkownik nie zostaje zalogowany. Wyświetla się komunikat o błędnych danych.,Nie wykonano
+TC-014,INV-01,Wyświetlanie elementów karty produktu na liście,2,"Zalogowany jako standard_user, widoczna lista produktów",brak,"1. Zaloguj się jako standard_user.
+2. Obejrzyj dowolną kartę produktu na liście produktów.
+3. Sprawdź obecność nazwy, opisu, ceny oraz przycisku Add to cart.","Każdy produkt na liście posiada nazwę, opis, cenę (w formacie $X.YY) oraz przycisk Add to cart.",Nie wykonano
+TC-015,INV-02,Sortowanie produktów: nazwa od A do Z,3,"Zalogowany jako standard_user, widoczna lista produktów",Opcja sortowania: Name (A to Z),"1. Zaloguj się jako standard_user.
+2. Wybierz opcję Name (A to Z) z rozwijanej listy sortowania w prawym górnym rogu.
+3. Sprawdź kolejność produktów na liście.",Produkty są posortowane alfabetycznie według nazwy od A do Z.,Nie wykonano
+TC-016,INV-02,Sortowanie produktów: nazwa od Z do A,3,"Zalogowany jako standard_user, widoczna lista produktów",Opcja sortowania: Name (Z to A),"1. Zaloguj się jako standard_user.
+2. Wybierz opcję Name (Z to A) z rozwijanej listy sortowania.
+3. Sprawdź kolejność produktów na liście.",Produkty są posortowane alfabetycznie według nazwy od Z do A.,Nie wykonano
+TC-017,INV-02,Sortowanie produktów: cena rosnąco,3,"Zalogowany jako standard_user, widoczna lista produktów",Opcja sortowania: Price (low to high),"1. Zaloguj się jako standard_user.
+2. Wybierz opcję Price (low to high) z rozwijanej listy sortowania.
+3. Sprawdź kolejność produktów na liście.",Produkty są posortowane według ceny od najniższej do najwyższej.,Nie wykonano
+TC-018,INV-02,Sortowanie produktów: cena malejąco,3,"Zalogowany jako standard_user, widoczna lista produktów",Opcja sortowania: Price (high to low),"1. Zaloguj się jako standard_user.
+2. Wybierz opcję Price (high to low) z rozwijanej listy sortowania.
+3. Sprawdź kolejność produktów na liście.",Produkty są posortowane według ceny od najwyższej do najniższej.,Nie wykonano
+TC-019,INV-03,Otwieranie strony szczegółów produktu,3,"Zalogowany jako standard_user, widoczna lista produktów",Produkt: Sauce Labs Backpack,"1. Zaloguj się jako standard_user.
+2. Kliknij w nazwę produktu Sauce Labs Backpack na liście.
+3. Sprawdź, jaka strona się wyświetli.","Otwiera się strona szczegółów wybranego produktu z jego nazwą, opisem, ceną, zdjęciem oraz przyciskiem Add to cart i Back to products.",Nie wykonano
+TC-020,INV-04,Dodanie jednego produktu do koszyka z poziomu listy produktów,2,"Zalogowany jako standard_user, widoczna lista produktów, koszyk pusty",Produkt: Sauce Labs Backpack,"1. Zaloguj się jako standard_user.
+2. Kliknij przycisk Add to cart przy produkcie Sauce Labs Backpack.
+3. Sprawdź wygląd przycisku oraz licznik przy ikonie koszyka.",Przycisk Add to cart zmienia się na Remove. Licznik przy ikonie koszyka wyświetla wartość 1.,Nie wykonano
+TC-021,INV-04,Dodanie dwóch produktów do koszyka z poziomu listy produktów,3,"Zalogowany jako standard_user, widoczna lista produktów, koszyk pusty","Produkty: Sauce Labs Backpack, Sauce Labs Bike Light","1. Zaloguj się jako standard_user.
+2. Kliknij Add to cart przy produkcie Sauce Labs Backpack.
+3. Kliknij Add to cart przy produkcie Sauce Labs Bike Light.
+4. Sprawdź licznik przy ikonie koszyka.",Przycisk przy obu produktach zmienia się na Remove. Licznik przy ikonie koszyka wyświetla wartość 2.,Nie wykonano
+TC-022,CRT-01,Zawartość koszyka po dodaniu produktów,2,"Zalogowany jako standard_user, dodane 2 produkty do koszyka","Produkty: Sauce Labs Backpack, Sauce Labs Bike Light","1. Zaloguj się jako standard_user i dodaj dwa produkty do koszyka.
+2. Kliknij ikonę koszyka w prawym górnym rogu.
+3. Sprawdź widoczne elementy w koszyku.","W koszyku wyświetlane są oba dodane produkty z prawidłową nazwą, opisem, ceną oraz ilością (QTY = 1 dla każdego).",Nie wykonano
+TC-023,CRT-02,Usunięcie produktu z koszyka,2,"Zalogowany jako standard_user, 1 produkt w koszyku",Produkt: Sauce Labs Backpack,"1. Zaloguj się i przejdź do koszyka z jednym dodanym produktem.
+2. Kliknij przycisk Remove przy produkcie.
+3. Sprawdź zawartość koszyka i licznik.","Produkt zostaje usunięty z koszyka. Koszyk jest pusty, a licznik przy ikonie koszyka znika.",Nie wykonano
+TC-024,CRT-03,Powrót do zakupów z koszyka zachowuje jego zawartość,3,"Zalogowany jako standard_user, 1 produkt w koszyku",Produkt: Sauce Labs Backpack,"1. Przejdź do koszyka z dodanym produktem.
+2. Kliknij przycisk Continue Shopping.
+3. Sprawdź, czy nastąpił powrót do listy produktów i jaki jest stan koszyka.","Użytkownik wraca do listy produktów. Licznik przy ikonie koszyka nadal wskazuje 1, a przycisk przy produkcie to Remove.",Nie wykonano
+TC-025,CRT-04,Próba złożenia zamówienia z pustym koszykiem,2,"Zalogowany jako standard_user, koszyk pusty",brak,"1. Zaloguj się jako standard_user.
+2. Kliknij ikonę koszyka bez dodawania produktów.
+3. Sprawdź dostępność przycisku Checkout lub spróbuj go kliknąć.",Przejście do składania zamówienia jest uniemożliwione lub system wyświetla komunikat o pustym koszyku.,Nie wykonano
+TC-026,CHK-01,Zamówienie z pustym polem First Name,2,"Zalogowany jako standard_user, produkt w koszyku, widoczny krok Checkout: Your Information","First Name: (puste)
+Last Name: Kowalski
+Postal Code: 00-001","1. Przejdź do koszyka z produktem i kliknij Checkout.
+2. Zostaw pole First Name puste.
+3. Wpisz Kowalski w Last Name i 00-001 w Postal Code.
+4. Kliknij Continue.
+5. Sprawdź komunikat błędu.",Przejście do podsumowania nie następuje. Wyświetla się komunikat o wymaganym imieniu (np. Error: First Name is required).,Nie wykonano
+TC-027,CHK-01,Zamówienie z pustym polem Last Name,2,"Zalogowany jako standard_user, produkt w koszyku, widoczny krok Checkout: Your Information","First Name: Jan
+Last Name: (puste)
+Postal Code: 00-001","1. Przejdź do koszyka z produktem i kliknij Checkout.
+2. Wpisz Jan w First Name.
+3. Zostaw pole Last Name puste.
+4. Wpisz 00-001 w Postal Code.
+5. Kliknij Continue.
+6. Sprawdź komunikat błędu.",Przejście do podsumowania nie następuje. Wyświetla się komunikat o wymaganym nazwisku (np. Error: Last Name is required).,Nie wykonano
+TC-028,CHK-01,Zamówienie z pustym polem Postal Code,2,"Zalogowany jako standard_user, produkt w koszyku, widoczny krok Checkout: Your Information","First Name: Jan
+Last Name: Kowalski
+Postal Code: (puste)","1. Przejdź do koszyka z produktem i kliknij Checkout.
+2. Wpisz Jan w First Name.
+3. Wpisz Kowalski w Last Name.
+4. Zostaw pole Postal Code puste.
+5. Kliknij Continue.
+6. Sprawdź komunikat błędu.",Przejście do podsumowania nie następuje. Wyświetla się komunikat o wymaganym kodzie pocztowym (np. Error: Postal Code is required).,Nie wykonano
+TC-029,CHK-01,Zamówienie ze wszystkimi pustymi polami formularza,3,"Zalogowany jako standard_user, produkt w koszyku, widoczny krok Checkout: Your Information","First Name: (puste)
+Last Name: (puste)
+Postal Code: (puste)","1. Przejdź do koszyka z produktem i kliknij Checkout.
+2. Zostaw wszystkie pola puste.
+3. Kliknij Continue.
+4. Sprawdź komunikat błędu.",Przejście do podsumowania nie następuje. Wyświetla się komunikat o pierwszym wymaganym polu (First Name is required).,Nie wykonano
+TC-030,CHK-02,Podsumowanie zamówienia po poprawnym wypełnieniu danych,1,"Zalogowany jako standard_user, produkt w koszyku","Product: Sauce Labs Backpack
+First Name: Jan
+Last Name: Kowalski
+Postal Code: 00-001","1. Dodaj Sauce Labs Backpack do koszyka i przejdź do Checkout.
+2. Wpisz poprawne dane (Jan, Kowalski, 00-001) i kliknij Continue.
+3. Sprawdź widoczne elementy w kroku Checkout: Overview.","Użytkownik widzi podsumowanie zamówienia: listę produktów, metodę płatności, opcję dostawy, Item total, Tax oraz Total.",Nie wykonano
+TC-031,CHK-03,Kalkulacja sumy zamówienia dla jednego produktu,1,"Zalogowany jako standard_user, produkt w koszyku","Product: Sauce Labs Backpack ($29.99)
+First Name: Jan
+Last Name: Kowalski
+Postal Code: 00-001","1. Dodaj Sauce Labs Backpack do koszyka.
+2. Przejdź do Checkout, wpisz dane i kliknij Continue.
+3. Odczytaj wartości Item total, Tax oraz Total.
+4. Porównaj Item total z ceną produktu oraz Total z sumą Item total + Tax.","Item total wynosi tyle samo co cena produktu ($29.99), a Total równa się sumie Item total i Tax.",Nie wykonano
+TC-032,CHK-03,Kalkulacja sumy zamówienia dla dwóch produktów,2,"Zalogowany jako standard_user, 2 produkty w koszyku","Products: Sauce Labs Backpack ($29.99), Sauce Labs Bike Light ($9.99)
+First Name: Jan
+Last Name: Kowalski
+Postal Code: 00-001","1. Dodaj dwa produkty do koszyka.
+2. Przejdź do Checkout, wpisz dane i kliknij Continue.
+3. Odczytaj wartości Item total, Tax oraz Total.
+4. Sprawdź poprawność sumowania.","Item total równa się sumie cen obu produktów ($39.98), a Total jest sumą Item total i Tax.",Nie wykonano
+TC-033,CHK-04,Potwierdzenie złożenia zamówienia,1,"Zalogowany jako standard_user, produkt w koszyku","Product: Sauce Labs Backpack
+First Name: Jan
+Last Name: Kowalski
+Postal Code: 00-001","1. Przejdź całą ścieżkę zamówienia do kroku Checkout: Overview.
+2. Kliknij przycisk Finish.
+3. Sprawdź wyświetlony komunikat i stan koszyka.",Wyświetla się ekran potwierdzenia (np. Thank you for your order!). Koszyk zostaje opróżniony (brak licznika przy ikonie koszyka).,Nie wykonano
+TC-034,CRT-05,Zmiana liczby produktów w koszyku z 1 do 0 (BVA),2,"Zalogowany jako standard_user, 1 produkt w koszyku",Produkt: Sauce Labs Backpack,"1. Zaloguj się jako standard_user.
+2. Dodaj produkt do koszyka (licznik = 1).
+3. Kliknij Remove przy produkcie.
+4. Sprawdź stan licznika.",Liczba produktów zmniejsza się z 1 do 0. Licznik przy ikonie koszyka zniknął całkowicie.,Nie wykonano
+TC-035,CRT-05,Dodanie maksymalnej liczby produktów (6) do koszyka (BVA),2,"Zalogowany jako standard_user, lista produktów widoczna",Wszystkie 6 produktów w sklepie,"1. Zaloguj się jako standard_user.
+2. Kliknij Add to cart przy wszystkich 6 produktach na liście.
+3. Sprawdź stan licznika koszyka.",Wszystkie 6 produktów zostało dodanych. Licznik przy ikonie koszyka wyświetla wartość 6 (wartość maksymalna).,Nie wykonano
+TC-036,CRT-05,Dodanie 5 produktów do koszyka (wartość tuż pod maksimum BVA),3,"Zalogowany jako standard_user, lista produktów widoczna",5 dowolnych produktów w sklepie,"1. Zaloguj się jako standard_user.
+2. Kliknij Add to cart przy 5 produktach na liście.
+3. Sprawdź stan licznika koszyka.",5 produktów zostało dodanych do koszyka. Licznik wyświetla wartość 5.,Nie wykonano
